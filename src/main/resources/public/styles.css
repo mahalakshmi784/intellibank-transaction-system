@@ -1,0 +1,25 @@
+:root {
+    --bg: #070b14; --card: #111827; --border: #1f2937;
+    --text: #f9fafb; --muted: #9ca3af; --accent: #3b82f6; --green: #22c55e;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); }
+.topbar { padding: 1.25rem 2rem; background: var(--card); border-bottom: 1px solid var(--border); }
+.topbar p { color: var(--muted); font-size: 0.85rem; }
+.container { max-width: 1180px; margin: 1.5rem auto; padding: 0 1.25rem; }
+.accounts-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+.acc-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 1.15rem; }
+.acc-card .bal { font-size: 1.6rem; font-weight: 800; color: var(--green); margin-top: 0.4rem; }
+.acc-card .meta { color: var(--muted); font-size: 0.8rem; }
+.ops-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 1.25rem; overflow-x: auto; }
+.form { display: flex; flex-direction: column; gap: 0.65rem; }
+.form h2, .card h2 { font-size: 1rem; margin-bottom: 0.3rem; }
+input, select { background: var(--bg); border: 1px solid var(--border); color: var(--text); padding: 0.55rem 0.75rem; border-radius: 8px; }
+.btn-primary { background: var(--accent); color: #fff; border: none; padding: 0.65rem; border-radius: 8px; font-weight: 700; cursor: pointer; }
+.btn-sec { background: #1f2937; color: #fff; border: 1px solid var(--border); padding: 0.65rem; border-radius: 8px; font-weight: 600; cursor: pointer; }
+table { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin-top: 0.6rem; }
+th, td { padding: 0.65rem; text-align: left; border-bottom: 1px solid var(--border); }
+th { color: var(--muted); font-size: 0.75rem; text-transform: uppercase; }
+.toast { position: fixed; bottom: 1.5rem; right: 1.5rem; background: var(--card); border: 1px solid var(--accent); padding: 0.8rem 1.2rem; border-radius: 10px; }
+.hidden { display: none; }

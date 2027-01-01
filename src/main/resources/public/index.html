@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IntelliBank — Banking Transaction Management System</title>
+    <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+    <header class="topbar">
+        <div>
+            <h1>IntelliBank</h1>
+            <p>Banking Transaction Management System (Deadlock-Free Java Concurrency + ACID SQL)</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <section id="accounts-grid" class="accounts-grid"></section>
+
+        <section class="ops-grid">
+            <form id="transfer-form" class="card form">
+                <h2>Fund Transfer</h2>
+                <input id="fromAcc" placeholder="From Account (e.g. IB-1001)" required />
+                <input id="toAcc" placeholder="To Account (e.g. IB-1002)" required />
+                <input id="txAmount" type="number" step="0.01" placeholder="Amount ($)" required />
+                <button type="submit" class="btn-primary">Transfer Funds</button>
+            </form>
+
+            <form id="dw-form" class="card form">
+                <h2>Deposit / Withdraw</h2>
+                <input id="dwAcc" placeholder="Account Number (e.g. IB-1001)" required />
+                <select id="dwType">
+                    <option value="deposit">Deposit</option>
+                    <option value="withdraw">Withdraw</option>
+                </select>
+                <input id="dwAmount" type="number" step="0.01" placeholder="Amount ($)" required />
+                <button type="submit" class="btn-sec">Execute</button>
+            </form>
+
+            <form id="new-acc-form" class="card form">
+                <h2>Open Account</h2>
+                <input id="newAccNum" placeholder="Account # (e.g. IB-1004)" required />
+                <input id="newHolder" placeholder="Holder Name" required />
+                <select id="newType">
+                    <option value="SAVINGS">Savings (Min $100)</option>
+                    <option value="CURRENT">Current ($500 Overdraft)</option>
+                </select>
+                <input id="newBal" type="number" step="0.01" placeholder="Opening Balance" required />
+                <button type="submit" class="btn-sec">Create Account</button>
+            </form>
+        </section>
+
+        <section class="card" style="margin-top: 1.5rem;">
+            <h2>Transaction Ledger</h2>
+            <div id="tx-table"></div>
+        </section>
+    </main>
+
+    <div id="msg-bar" class="toast hidden"></div>
+    <script src="/app.js"></script>
+</body>
+</html>
